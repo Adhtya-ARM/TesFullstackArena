@@ -36,7 +36,7 @@ Jika suatu saat ingin menggunakan library **SweetAlert2** secara penuh via CDN, 
 ```
 
 
-## 🚀 Cara Menjalankan Proyek
+## Cara Menjalankan Proyek
 
 1. **Clone repository dari GitHub:**
    ```bash
@@ -49,7 +49,7 @@ Jika suatu saat ingin menggunakan library **SweetAlert2** secara penuh via CDN, 
 
 ---
 
-## 📁 Struktur File & Alur Halaman
+## Struktur File & Alur Halaman
 
 ```text
 Project/
@@ -79,7 +79,7 @@ Project/
 
 ---
 
-## 🤖 Peran & Useran AI dalam Pengembangan
+## Peran & Useran AI dalam Pengembangan
 
 Dalam pengerjaan proyek ini, AI dimanfaatkan sebagai asisten pengembangan untuk:
 1. **Membersihkan & Merapikan Kode Referensi (Copas):** Menyederhanakan potongan CSS modern/Tailwind dan pola ala SweetAlert2 biar konsisten diarsitektur rapi dan bersih.
