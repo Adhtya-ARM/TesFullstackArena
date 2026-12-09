@@ -1,6 +1,4 @@
-/**
- * Logika Halaman Detail Pelatihan (detail.html) — PT Fresh Galang Mandiri
- */
+
 (() => {
   'use strict';
 

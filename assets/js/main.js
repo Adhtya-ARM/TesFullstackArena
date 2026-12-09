@@ -1,6 +1,3 @@
-/**
- * Logika Halaman Beranda (index.html) — PT Fresh Galang Mandiri
- */
 (() => {
   'use strict';
 
@@ -28,7 +25,7 @@
   const certCount = document.getElementById('cert-count');
   const nonCertCount = document.getElementById('noncert-count');
 
-  // Header transparan -> solid saat di-scroll
+  // Header transparan 
   function handleScroll() {
     if (!header) return;
     header.classList.toggle('is-scrolled', window.scrollY > 24);

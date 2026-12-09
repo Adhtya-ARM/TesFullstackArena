@@ -52,7 +52,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
         </a>
-        <a href="#form-pendaftaran" class="btn btn-cta">Hubungi Kami</a>
+        <a href="pendaftaran.html" class="btn btn-cta">Hubungi Kami</a>
         <button type="button" class="mobile-toggle" id="mobile-toggle-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-drawer">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
             <line x1="3" y1="6" x2="21" y2="6"></line>
@@ -83,7 +83,7 @@
             <h1 class="detail-hero__title" id="detail-title">Memuat Judul Pelatihan...</h1>
             <div class="detail-cert-pill" id="detail-fee-info">Sertifikat Resmi KEMNAKER RI</div>
             <div>
-              <a href="#form-pendaftaran" class="btn btn-cta detail-hero__cta">Daftar Pelatihan Sekarang</a>
+              <a href="pendaftaran.html" class="btn btn-cta detail-hero__cta">Daftar Pelatihan Sekarang</a>
             </div>
           </div>
           <div class="detail-hero__image-card">
@@ -188,52 +188,8 @@
                 </tbody>
               </table>
             </article>
-          </div>
-
-          <!-- Right Column: Registration Form (No Database, Validated + Notification) -->
-          <aside class="register-card" id="form-pendaftaran" aria-label="Formulir pendaftaran pelatihan">
-            <div class="form-notif" id="detail-form-notif" role="status" hidden></div>
-
-            <form id="detail-register-form" novalidate>
-              <!-- Honeypot anti-bot -->
-              <div class="hp-field" aria-hidden="true">
-                <label for="reg-company-url">Website</label>
-                <input type="text" id="reg-company-url" name="company_url" tabindex="-1" autocomplete="off">
-              </div>
-
-              <div class="form-group">
-                <label for="reg-name" class="form-label">Nama Lengkap *</label>
-                <input type="text" id="reg-name" name="name" class="form-control" maxlength="80" required placeholder="Nama Lengkap">
-              </div>
-
-              <div class="form-group">
-                <label for="reg-company" class="form-label">Nama Perusahaan *</label>
-                <input type="text" id="reg-company" name="company" class="form-control" maxlength="100" required placeholder="Nama Perusahaan">
-              </div>
-
-              <div class="form-group">
-                <label for="reg-email" class="form-label">Email *</label>
-                <input type="email" id="reg-email" name="email" class="form-control" maxlength="120" required placeholder="Email">
-              </div>
-
-              <div class="form-group">
-                <label for="reg-phone" class="form-label">No. Hp *</label>
-                <input type="tel" id="reg-phone" name="phone" class="form-control" maxlength="20" required placeholder="Contoh: 0812-3456-7890">
-              </div>
-
-              <div class="form-group">
-                <label for="reg-program" class="form-label">Judul Pelatihan *</label>
-                <input type="text" id="reg-program" name="program" class="form-control" maxlength="160" required readonly>
-              </div>
-
-              <div class="form-group">
-                <label for="reg-message" class="form-label">Pesan *</label>
-                <textarea id="reg-message" name="message" class="form-control" rows="3" maxlength="500" required placeholder="Pesan atau jumlah peserta"></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-submit-full">Daftar Pelatihan Sekarang</button>
-            </form>
-          </aside>
+          </div>          
+          <a href="pendaftaran.html" class="btn btn-submit-full">Daftar Pelatihan Sekarang</a>
         </div>
       </div>
     </section>
@@ -335,7 +291,7 @@
   </footer>
 
   <script src="assets/js/programs-data.js" defer></script>
-  <script src="assets/js/detail.js" defer></script>
+  <script src="assets/js/pelatihan.js" defer></script>
 </body>
 </html>
 
