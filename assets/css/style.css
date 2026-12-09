@@ -101,15 +101,24 @@ textarea {
 }
 
 .site-header--light {
-  position: sticky;
-  background: var(--white);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--slate-200);
   padding: 14px 0;
+  box-shadow: 0 2px 14px rgba(15, 23, 42, 0.04);
+}
+
+.site-header--light + main {
+  padding-top: 72px;
 }
 
 .site-header--light.is-scrolled {
-  background: rgba(255, 255, 255, 0.96);
-  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.06);
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.1);
 }
 
 .site-header--light .nav-link {
@@ -191,20 +200,33 @@ textarea {
   position: relative;
 }
 
+.nav-dropdown svg {
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.nav-dropdown:hover .nav-link svg,
+.nav-dropdown.is-open .nav-link svg {
+  transform: rotate(180deg);
+}
+
 .dropdown-menu {
   position: absolute;
   top: calc(100% + 10px);
   left: 0;
-  min-width: 190px;
+  min-width: 205px;
   background: var(--white);
   border-radius: var(--radius-md);
-  box-shadow: 0 14px 30px rgba(4, 18, 48, 0.2);
+  box-shadow: 0 18px 38px rgba(4, 18, 48, 0.22);
   border: 1px solid var(--slate-200);
   padding: 8px;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(-6px);
-  transition: opacity var(--transition), transform var(--transition), visibility var(--transition);
+  transform: translateY(-10px) scale(0.96);
+  transform-origin: top left;
+  transition:
+    opacity 0.22s ease,
+    transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+    visibility 0.22s ease;
   z-index: 100;
 }
 
@@ -212,7 +234,7 @@ textarea {
 .nav-dropdown.is-open .dropdown-menu {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
 }
 
 .dropdown-item {
@@ -222,11 +244,13 @@ textarea {
   font-weight: 500;
   color: var(--slate-800);
   border-radius: var(--radius-sm);
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
 }
 
 .dropdown-item:hover {
   background-color: var(--tint-bg);
   color: var(--blue-primary);
+  transform: translateX(4px);
 }
 
 .header-actions {
@@ -262,11 +286,43 @@ textarea {
   border: 0;
   cursor: pointer;
   font-weight: 600;
-  transition: background-color var(--transition), transform 0.15s ease;
+  transition:
+    background-color var(--transition),
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.28s ease;
 }
 
-.btn:active {
-  transform: translateY(1px);
+.btn:hover,
+.btn:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 59, 149, 0.26);
+}
+
+.btn:active,
+.btn.is-clicked {
+  transform: translateY(-1px) scale(0.96);
+}
+
+.icon-circle-btn,
+.page-btn,
+.social-link {
+  transition:
+    background-color var(--transition),
+    transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.25s ease;
+}
+
+.icon-circle-btn:hover,
+.page-btn:hover,
+.social-link:hover {
+  transform: translateY(-3px);
+}
+
+.icon-circle-btn:active,
+.page-btn:active,
+.social-link:active,
+.is-clicked {
+  transform: scale(0.94);
 }
 
 .btn-cta {
@@ -296,7 +352,7 @@ textarea {
 }
 
 .mobile-drawer {
-  display: none;
+  display: block;
   position: fixed;
   inset: 72px 16px auto 16px;
   background: var(--navy-900);
@@ -305,10 +361,19 @@ textarea {
   padding: 18px;
   box-shadow: 0 24px 48px rgba(4, 18, 48, 0.45);
   z-index: 95;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-12px) scale(0.98);
+  transition:
+    opacity 0.22s ease,
+    transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
+    visibility 0.22s ease;
 }
 
 .mobile-drawer.is-open {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
 }
 
 .mobile-nav-list {
@@ -1423,6 +1488,217 @@ textarea {
   .reg-grid-2,
   .summary-box {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   Animasi Halaman (Fade-In Teks, Scroll Reveal, Accordion & Pop-up Notifikasi)
+   ========================================================================== */
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes textFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes popInSpring {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes drawCheck {
+  from {
+    stroke-dashoffset: 48;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+body {
+  transition: opacity 0.2s ease;
+}
+
+body.is-leaving {
+  opacity: 0;
+}
+
+main {
+  animation: pageFadeIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero__eyebrow,
+.hero__title,
+.detail-hero__title,
+.detail-cert-pill,
+.reg-visual-title,
+.reg-visual-subtitle,
+.reg-form-heading {
+  animation: textFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero__title,
+.detail-cert-pill,
+.reg-visual-subtitle {
+  animation-delay: 0.08s;
+}
+
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Smooth Accordion di halaman pelatihan */
+.module-arrow {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.module-header[aria-expanded="false"] .module-arrow {
+  transform: rotate(-90deg);
+}
+
+.module-list {
+  list-style: none;
+  margin: 0;
+  padding: 8px 18px 14px;
+  overflow: hidden;
+  max-height: 600px;
+  opacity: 1;
+  transition: max-height 0.32s ease, opacity 0.25s ease, padding 0.25s ease;
+}
+
+.module-list.is-collapsed {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Subnav active state */
+.subnav-link {
+  position: relative;
+  padding-bottom: 4px;
+  transition: color 0.2s ease;
+}
+
+.subnav-link.is-active {
+  color: var(--blue-primary);
+}
+
+.subnav-link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background-color: var(--blue-primary);
+  border-radius: 2px;
+}
+
+/* Pop-up Modal Notifikasi Sukses */
+.popup-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 18, 48, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 300;
+  animation: pageFadeIn 0.22s ease both;
+}
+
+.popup-backdrop[hidden] {
+  display: none;
+}
+
+.popup-card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 32px 28px;
+  text-align: center;
+  box-shadow: 0 28px 64px rgba(4, 18, 48, 0.32);
+  border: 1px solid var(--slate-200);
+  animation: popInSpring 0.36s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.popup-icon-wrap {
+  width: 68px;
+  height: 68px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: #dcfce7;
+  color: #16a34a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.popup-check-path {
+  stroke-dasharray: 48;
+  stroke-dashoffset: 0;
+  animation: drawCheck 0.45s ease-out 0.15s both;
+}
+
+.popup-title {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--slate-900);
+}
+
+.popup-message {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--slate-600);
+}
+
+.popup-actions {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

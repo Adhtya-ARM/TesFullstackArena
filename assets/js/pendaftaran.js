@@ -137,17 +137,14 @@
     const perusahaan = dataApi.sanitizeText(inputPerusahaan?.value, 120);
     const pic = dataApi.sanitizeText(inputPic?.value, 80);
 
-    showNotif(
-      `Data pendaftaran sudah dikirim! Terima kasih ${pic} dari ${perusahaan}, tim kami akan segera menghubungi Anda.`,
-      'success'
-    );
+    clearNotif();
+    dataApi.showPopupNotification({
+      title: 'Pendaftaran Berhasil Dikirim!',
+      message: `Terima kasih ${pic} dari ${perusahaan}, kebutuhan pelatihan Anda telah kami terima. Tim konsultan kami akan segera menghubungi Anda.`,
+    });
+
     form.reset();
     goToStep(1);
-    // Tampilkan ulang notif sukses setelah reset ke langkah 1
-    showNotif(
-      `Data pendaftaran sudah dikirim! Terima kasih ${pic} dari ${perusahaan}, tim kami akan segera menghubungi Anda.`,
-      'success'
-    );
   });
 })();
 

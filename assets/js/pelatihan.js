@@ -66,6 +66,7 @@
       const labelSpan = document.createElement('span');
       labelSpan.textContent = mod.group;
       const arrowSpan = document.createElement('span');
+      arrowSpan.className = 'module-arrow';
       arrowSpan.textContent = '▾';
       btn.append(labelSpan, arrowSpan);
 
@@ -85,10 +86,8 @@
       });
 
       btn.addEventListener('click', () => {
-        const isHidden = ul.hidden;
-        ul.hidden = !isHidden;
-        btn.setAttribute('aria-expanded', String(isHidden));
-        arrowSpan.textContent = isHidden ? '▾' : '▸';
+        const isCollapsed = ul.classList.toggle('is-collapsed');
+        btn.setAttribute('aria-expanded', String(!isCollapsed));
       });
 
       card.append(btn, ul);
@@ -190,9 +189,11 @@
         return;
       }
 
-      notif.textContent = `Data sudah dikirim! Terima kasih ${name} (${company}), pendaftaran untuk "${programTitle}" telah diterima.`;
-      notif.className = 'form-notif is-success';
-      notif.hidden = false;
+      notif.hidden = true;
+      dataApi.showPopupNotification({
+        title: 'Pendaftaran Berhasil Dikirim!',
+        message: `Terima kasih ${name} (${company}), pendaftaran untuk "${programTitle}" telah kami terima. Tim kami akan segera menghubungi Anda.`,
+      });
 
       form.reset();
       if (regProgramInput) regProgramInput.value = selectedProgram.title;

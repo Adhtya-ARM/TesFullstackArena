@@ -275,6 +275,174 @@
     return link;
   }
 
+  // Pop-up Notifikasi Sukses yang interaktif & aman (tanpa innerHTML)
+  function showPopupNotification({ title, message, homeHref = "index.html" }) {
+    const existing = document.getElementById("fgm-popup-notif");
+    if (existing) existing.remove();
+
+    const backdrop = document.createElement("div");
+    backdrop.id = "fgm-popup-notif";
+    backdrop.className = "popup-backdrop";
+    backdrop.setAttribute("role", "dialog");
+    backdrop.setAttribute("aria-modal", "true");
+
+    const card = document.createElement("div");
+    card.className = "popup-card";
+
+    const iconWrap = document.createElement("div");
+    iconWrap.className = "popup-icon-wrap";
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("width", "34");
+    svg.setAttribute("height", "34");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2.8");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("class", "popup-check-path");
+    path.setAttribute("d", "M5 13l4 4L19 7");
+    svg.appendChild(path);
+    iconWrap.appendChild(svg);
+
+    const h3 = document.createElement("h3");
+    h3.className = "popup-title";
+    h3.textContent = title || "Data Berhasil Dikirim!";
+
+    const p = document.createElement("p");
+    p.className = "popup-message";
+    p.textContent = message || "";
+
+    const actions = document.createElement("div");
+    actions.className = "popup-actions";
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "btn btn-pill-outline";
+    closeBtn.textContent = "Tutup";
+
+    const homeLink = document.createElement("a");
+    homeLink.href = homeHref;
+    homeLink.className = "btn btn-pill-primary";
+    homeLink.textContent = "Kembali ke Beranda";
+
+    const closePopup = () => {
+      backdrop.remove();
+      document.removeEventListener("keydown", onEsc);
+    };
+    const onEsc = (e) => {
+      if (e.key === "Escape") closePopup();
+    };
+
+    closeBtn.addEventListener("click", closePopup);
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closePopup();
+    });
+    document.addEventListener("keydown", onEsc);
+
+    actions.append(closeBtn, homeLink);
+    card.append(iconWrap, h3, p, actions);
+    backdrop.appendChild(card);
+    document.body.appendChild(backdrop);
+    closeBtn.focus();
+  }
+
+  // Inisialisasi animasi global: header scroll, dropdown klik, efek klik mengambang, scroll reveal & transisi halaman
+  function initGlobalInteractions() {
+    const header = document.getElementById("site-header");
+    if (header) {
+      const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 18);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+
+    // Dropdown menu interaktif (klik + hover)
+    document.querySelectorAll(".nav-dropdown").forEach((dropdown) => {
+      const trigger = dropdown.querySelector("button, .nav-link");
+      if (!trigger) return;
+      trigger.addEventListener("click", (e) => {
+        if (trigger.tagName === "BUTTON") {
+          e.preventDefault();
+          const willOpen = !dropdown.classList.contains("is-open");
+          dropdown.classList.toggle("is-open", willOpen);
+          trigger.setAttribute("aria-expanded", String(willOpen));
+        }
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      document.querySelectorAll(".nav-dropdown.is-open").forEach((dd) => {
+        if (!dd.contains(e.target)) {
+          dd.classList.remove("is-open");
+          dd.querySelector("button")?.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    // Efek klik mengambang pada tombol & elemen aksesibel
+    document.addEventListener("click", (e) => {
+      const target = e.target.closest(".btn, .icon-circle-btn, .page-btn, .social-link, .program-card");
+      if (!target) return;
+      target.classList.remove("is-clicked");
+      void target.offsetWidth;
+      target.classList.add("is-clicked");
+      window.setTimeout(() => target.classList.remove("is-clicked"), 260);
+    });
+
+    // Transisi fade-out halus saat berpindah halaman internal (.html)
+    document.addEventListener("click", (e) => {
+      const link = e.target.closest("a[href]");
+      if (!link) return;
+      const href = link.getAttribute("href") || "";
+      if (
+        !href ||
+        href.startsWith("#") ||
+        href.startsWith("tel:") ||
+        href.startsWith("mailto:") ||
+        link.target === "_blank"
+      ) {
+        return;
+      }
+      if (href.includes(".html")) {
+        e.preventDefault();
+        document.body.classList.add("is-leaving");
+        window.setTimeout(() => {
+          window.location.href = link.href;
+        }, 190);
+      }
+    });
+
+    window.addEventListener("pageshow", () => {
+      document.body.classList.remove("is-leaving");
+    });
+
+    // Scroll reveal untuk tulisan & blok konten
+    const revealTargets = document.querySelectorAll(
+      ".section-header, .detail-block, .info-strip-item, .footer-grid > div"
+    );
+    if ("IntersectionObserver" in window && revealTargets.length > 0) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+      revealTargets.forEach((el) => {
+        el.classList.add("reveal-on-scroll");
+        observer.observe(el);
+      });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", initGlobalInteractions);
+
   window.FGM_DATA = {
     PROGRAMS,
     SHARED_TRAINING_DETAIL,
@@ -283,5 +451,6 @@
     isValidEmail,
     isValidPhone,
     createProgramCard,
+    showPopupNotification,
   };
 })();
