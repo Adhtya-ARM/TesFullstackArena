@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Instruktur pria K3 memakai helm pengaman">
+  <defs>
+    <linearGradient id="bgCowok" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <linearGradient id="vestLime" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a3e635"/>
+      <stop offset="100%" stop-color="#65a30d"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" fill="url(#bgCowok)"/>
+  <rect x="24" y="28" width="110" height="175" rx="10" fill="#bfdbfe" opacity="0.55"/>
+  <line x1="42" y1="58" x2="112" y2="58" stroke="#60a5fa" stroke-width="3" opacity="0.5"/>
+  <line x1="42" y1="82" x2="98" y2="82" stroke="#60a5fa" stroke-width="3" opacity="0.5"/>
+  <circle cx="265" cy="185" r="70" fill="#93c5fd" opacity="0.3"/>
+
+  <g transform="translate(82, 28)">
+    <path d="M16,192 C16,128 48,108 86,108 C124,108 156,128 156,192 Z" fill="#1e293b"/>
+    <path d="M40,116 L68,110 L76,192 L30,192 Z" fill="url(#vestLime)"/>
+    <path d="M132,116 L104,110 L96,192 L142,192 Z" fill="url(#vestLime)"/>
+    <rect x="37" y="150" width="34" height="8" fill="#f8fafc" opacity="0.9"/>
+    <rect x="101" y="150" width="34" height="8" fill="#f8fafc" opacity="0.9"/>
+    <circle cx="86" cy="68" r="27" fill="#e2b49a"/>
+    <path d="M59,58 C60,40 112,40 113,58 Z" fill="#0f172a"/>
+    <circle cx="77" cy="66" r="2.3" fill="#0f172a"/>
+    <circle cx="95" cy="66" r="2.3" fill="#0f172a"/>
+    <path d="M78,79 Q86,85 94,79" fill="none" stroke="#7c2d12" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M55,55 C55,24 117,24 117,55 Z" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="50" y="52" width="72" height="7" rx="3.5" fill="#f8fafc" stroke="#94a3b8"/>
+    <rect x="112" y="128" width="58" height="46" rx="6" fill="#003b95"/>
+    <circle cx="141" cy="147" r="10" fill="#fbbf24"/>
+    <line x1="124" y1="164" x2="158" y2="164" stroke="#e0f2fe" stroke-width="2.5"/>
+  </g>
+</svg>
+

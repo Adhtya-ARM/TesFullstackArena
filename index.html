@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Pelatihan &amp; Sertifikasi — PT Fresh Galang Mandiri</title>
+  <meta name="description" content="Sistem Informasi Pusat Pelatihan dan Sertifikasi Profesional PT Fresh Galang Mandiri.">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="Beranda PT Fresh Galang Mandiri">
+        <svg width="170" height="44" viewBox="0 0 170 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M18 33C10.5 29.5 6 22.8 8.2 15.6C10.8 7.2 21.8 3.2 34.4 4.8C40.5 5.6 46 8 49.8 11.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M15 36.5C22 39.2 32.5 39 41.2 35.2" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+          <text x="20" y="23" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" letter-spacing="0.04em" font-style="italic">FRESH</text>
+          <text x="20" y="34" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.14em">GALANG MANDIRI</text>
+        </svg>
+      </a>
+
+      <nav class="main-nav" aria-label="Navigasi utama">
+        <ul class="nav-list">
+          <li><a href="#beranda" class="nav-link is-active">Beranda</a></li>
+          <li><a href="#tentang-kami" class="nav-link">Tentang Kami</a></li>
+          <li class="nav-dropdown" id="nav-pelatihan-dropdown">
+            <button type="button" class="nav-link" aria-expanded="false" aria-haspopup="true" id="pelatihan-menu-btn">
+              <span>Pelatihan</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </button>
+            <div class="dropdown-menu" role="menu">
+              <a href="#section-cert" class="dropdown-item" role="menuitem">Program Sertifikasi</a>
+              <a href="#section-noncert" class="dropdown-item" role="menuitem">Program Non Sertifikasi</a>
+            </div>
+          </li>
+          <li><a href="#section-cert" class="nav-link">Artikel</a></li>
+          <li><a href="#section-noncert" class="nav-link">Aktifitas</a></li>
+          <li><a href="#kontak" class="nav-link">Kontak</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-circle-btn" id="header-search-btn" aria-label="Cari pelatihan">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <a href="detail.html?id=tkbt-2#form-pendaftaran" class="btn btn-cta">Hubungi Kami</a>
+        <button type="button" class="mobile-toggle" id="mobile-toggle-btn" aria-label="Buka menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li><a href="#beranda" class="mobile-nav-link">Beranda</a></li>
+        <li><a href="#tentang-kami" class="mobile-nav-link">Tentang Kami</a></li>
+        <li><a href="#section-cert" class="mobile-nav-link">Sertifikasi</a></li>
+        <li><a href="#section-noncert" class="mobile-nav-link">Non Sertifikasi</a></li>
+        <li><a href="#kontak" class="mobile-nav-link">Kontak</a></li>
+      </ul>
+      <a href="detail.html?id=tkbt-2#form-pendaftaran" class="btn btn-cta mobile-drawer__cta">Hubungi Kami</a>
+    </div>
+  </header>
+
+  <main id="beranda">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero__media">
+        <img src="assets/images/hero-training.svg" alt="Tim profesional K3 meninjau dokumen pelatihan" class="hero__img" width="1440" height="620">
+      </div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero__content">
+          <p class="hero__eyebrow">Program Pelatihan</p>
+          <h1 class="hero__title" id="hero-heading">Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional</h1>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter Section -->
+    <section class="filter-bar-section" id="katalog-pelatihan" aria-label="Pencarian dan filter pelatihan">
+      <div class="container">
+        <form class="search-form" id="filter-form">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <svg class="search-input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <label for="search-input" class="sr-only">Cari pelatihan atau sertifikasi</label>
+              <input type="search" id="search-input" class="search-input" maxlength="100" autocomplete="off" placeholder="Cari pelatihan atau sertifikasi...">
+            </div>
+            <button type="submit" class="btn btn-search">Cari Pelatihan</button>
+          </div>
+
+          <div class="filters-row">
+            <div class="filter-select-wrap">
+              <select id="filter-category" class="filter-select" aria-label="Filter Kategori">
+                <option value="">Kategori</option>
+                <option value="K3 & Safety">K3 &amp; Safety</option>
+                <option value="Konstruksi">Konstruksi</option>
+                <option value="Manajemen Mutu">Manajemen Mutu</option>
+                <option value="Lingkungan">Lingkungan</option>
+              </select>
+              <svg class="filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+
+            <div class="filter-select-wrap">
+              <select id="filter-method" class="filter-select" aria-label="Filter Metode">
+                <option value="">Metode</option>
+                <option value="Online">Online</option>
+                <option value="Offline">Offline</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+              <svg class="filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+
+            <div class="filter-select-wrap">
+              <select id="filter-type" class="filter-select" aria-label="Filter Sertifikasi">
+                <option value="">Sertifikasi</option>
+                <option value="sertifikasi">Sertifikasi</option>
+                <option value="non-sertifikasi">Non Sertifikasi</option>
+              </select>
+              <svg class="filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+
+            <div class="filter-select-wrap">
+              <select id="filter-location" class="filter-select" aria-label="Filter Lokasi">
+                <option value="">Lokasi</option>
+                <option value="Yogyakarta">Yogyakarta</option>
+                <option value="Jakarta">Jakarta</option>
+                <option value="Surabaya">Surabaya</option>
+                <option value="Bandung">Bandung</option>
+              </select>
+              <svg class="filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+
+            <div class="filter-select-wrap">
+              <select id="filter-sort" class="filter-select" aria-label="Urutan">
+                <option value="default">Urutan</option>
+                <option value="title_asc">Judul (A-Z)</option>
+              </select>
+              <svg class="filter-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+
+            <button type="button" class="filter-reset-btn" id="filter-reset-btn" hidden>Reset Filter</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Sertifikasi Section -->
+    <section id="section-cert" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Sertifikasi</h2>
+          <span class="section-count" id="cert-count">3 Program Tersedia</span>
+        </div>
+        <div class="program-grid" id="cert-grid"></div>
+        <div class="pagination-wrap">
+          <nav class="pagination" aria-label="Halaman Sertifikasi">
+            <button type="button" class="page-btn page-btn--nav" aria-label="Sebelumnya">&laquo;</button>
+            <button type="button" class="page-btn is-active" aria-current="page">1</button>
+            <button type="button" class="page-btn page-btn--nav" aria-label="Berikutnya">&raquo;</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+
+    <!-- Non Sertifikasi Section -->
+    <section id="section-noncert" class="catalog-section catalog-section--tinted">
+      <div class="section-watermark" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Non Sertifikasi</h2>
+          <span class="section-count" id="noncert-count">3 Program Tersedia</span>
+        </div>
+        <div class="program-grid" id="noncert-grid"></div>
+        <div class="pagination-wrap">
+          <nav class="pagination" aria-label="Halaman Non Sertifikasi">
+            <button type="button" class="page-btn page-btn--nav" aria-label="Sebelumnya">&laquo;</button>
+            <button type="button" class="page-btn is-active" aria-current="page">1</button>
+            <button type="button" class="page-btn page-btn--nav" aria-label="Berikutnya">&raquo;</button>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer" id="tentang-kami">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <svg width="170" height="44" viewBox="0 0 170 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="PT Fresh Galang Mandiri">
+            <path d="M18 33C10.5 29.5 6 22.8 8.2 15.6C10.8 7.2 21.8 3.2 34.4 4.8C40.5 5.6 46 8 49.8 11.4" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M15 36.5C22 39.2 32.5 39 41.2 35.2" stroke="#60A5FA" stroke-width="2" stroke-linecap="round"/>
+            <text x="20" y="23" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" letter-spacing="0.04em" font-style="italic">FRESH</text>
+            <text x="20" y="34" fill="#E2E8F0" font-family="Plus Jakarta Sans, sans-serif" font-size="8.2" font-weight="700" letter-spacing="0.14em">GALANG MANDIRI</text>
+          </svg>
+          <p class="footer-company">PT FRESH GALANG MANDIRI</p>
+          <p class="footer-address">
+            No. 418B, Perum Nitikan Jaya Residence, Jl Nitikan Baru, Sorosutan, Kec. Umbulharjo, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55162
+          </p>
+          <div class="footer-badges">
+            <div>
+              <p class="badge-group__label">Terdaftar di</p>
+              <div class="kemnaker-badge">KEMNAKER RI</div>
+            </div>
+            <div>
+              <p class="badge-group__label">Tersertifikasi</p>
+              <div class="iso-badges">
+                <div class="iso-seal"><span>ISO</span><span>9001</span></div>
+                <div class="iso-seal"><span>ISO</span><span>45001</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Navigasi</h3>
+          <ul class="footer-nav">
+            <li><a href="#beranda">Beranda</a></li>
+            <li><a href="#tentang-kami">Tentang Kami</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+            <li><a href="#section-cert">Artikel</a></li>
+            <li><a href="#section-noncert">Aktifitas</a></li>
+          </ul>
+        </div>
+
+        <div id="kontak">
+          <h3 class="footer-heading">Butuh bantuan?</h3>
+          <div class="contact-items">
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <div>
+                <p class="contact-label">PIC/CS</p>
+                <a href="tel:+6281126524090" class="contact-value">+62 811-2652-4090</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <span class="contact-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+              </span>
+              <div>
+                <p class="contact-label">Email</p>
+                <a href="mailto:fresh.galang@yahoo.com" class="contact-value">fresh.galang@yahoo.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom__inner">
+        <p class="copyright">Copyright 2026. PT FRESH GALANG MANDIRI</p>
+        <div class="social-links">
+          <a href="#kontak" class="social-link" aria-label="LinkedIn">in</a>
+          <a href="#kontak" class="social-link" aria-label="Instagram">IG</a>
+          <a href="#kontak" class="social-link" aria-label="Facebook">FB</a>
+          <a href="#kontak" class="social-link" aria-label="YouTube">YT</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/programs-data.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>

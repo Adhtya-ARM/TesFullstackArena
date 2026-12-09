@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 620" width="1440" height="620" role="img" aria-label="Ilustrasi dua profesional K3 berdiskusi">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a1f44"/>
+      <stop offset="50%" stop-color="#153263"/>
+      <stop offset="100%" stop-color="#1e447d"/>
+    </linearGradient>
+    <radialGradient id="glowLeft" cx="0.28" cy="0.45" r="0.5">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0a1f44" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowWarm" cx="0.78" cy="0.6" r="0.4">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0a1f44" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="vestGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bef264"/>
+      <stop offset="100%" stop-color="#65a30d"/>
+    </linearGradient>
+    <linearGradient id="helmetGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#cbd5e1"/>
+    </linearGradient>
+    <linearGradient id="skinGrad1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e2b49a"/>
+      <stop offset="100%" stop-color="#c68f73"/>
+    </linearGradient>
+    <linearGradient id="skinGrad2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f0c7b1"/>
+      <stop offset="100%" stop-color="#d49e83"/>
+    </linearGradient>
+    <linearGradient id="blueprintGrad" x1="0" y1="0" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="100%" stop-color="#bae6fd"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1440" height="620" fill="url(#bgGrad)"/>
+  <rect width="1440" height="620" fill="url(#glowLeft)"/>
+  <rect width="1440" height="620" fill="url(#glowWarm)"/>
+
+  <g stroke="#60a5fa" stroke-opacity="0.1" stroke-width="1">
+    <line x1="0" y1="120" x2="1440" y2="120"/>
+    <line x1="0" y1="260" x2="1440" y2="260"/>
+    <line x1="0" y1="400" x2="1440" y2="400"/>
+    <line x1="220" y1="0" x2="220" y2="620"/>
+    <line x1="560" y1="0" x2="560" y2="620"/>
+    <line x1="900" y1="0" x2="900" y2="620"/>
+    <line x1="1220" y1="0" x2="1220" y2="620"/>
+  </g>
+  <rect x="920" y="70" width="440" height="290" rx="14" fill="#1e3a8a" fill-opacity="0.28" stroke="#93c5fd" stroke-opacity="0.14"/>
+  <circle cx="1180" cy="215" r="95" fill="#fbbf24" fill-opacity="0.07"/>
+  <circle cx="1290" cy="145" r="42" fill="#38bdf8" fill-opacity="0.09"/>
+
+  <g transform="translate(530, 42)">
+    <path d="M25,440 C25,310 95,270 175,270 C255,270 325,310 325,440 Z" fill="#1e293b"/>
+    <path d="M128,272 L175,355 L222,272 Z" fill="#334155"/>
+    <path d="M62,295 C95,275 128,272 128,272 L152,440 L48,440 Z" fill="url(#vestGrad)" opacity="0.92"/>
+    <path d="M288,295 C255,275 222,272 222,272 L198,440 L302,440 Z" fill="url(#vestGrad)" opacity="0.92"/>
+    <rect x="65" y="348" width="76" height="14" rx="3" fill="#e2e8f0" opacity="0.85"/>
+    <rect x="209" y="348" width="76" height="14" rx="3" fill="#e2e8f0" opacity="0.85"/>
+    <rect x="55" y="392" width="90" height="14" rx="3" fill="#e2e8f0" opacity="0.85"/>
+    <rect x="205" y="392" width="90" height="14" rx="3" fill="#e2e8f0" opacity="0.85"/>
+    <rect x="148" y="218" width="54" height="62" rx="22" fill="url(#skinGrad1)"/>
+    <ellipse cx="175" cy="175" rx="58" ry="68" fill="url(#skinGrad1)"/>
+    <path d="M117,155 C117,118 233,118 233,155 L227,138 C200,126 150,126 123,138 Z" fill="#0f172a"/>
+    <circle cx="155" cy="172" r="4.5" fill="#1e293b"/>
+    <circle cx="195" cy="172" r="4.5" fill="#1e293b"/>
+    <path d="M158,204 Q175,216 194,204" fill="none" stroke="#7c2d12" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M108,138 C108,74 242,74 242,138 Z" fill="url(#helmetGrad)"/>
+    <path d="M96,136 Q175,150 254,136 Q246,125 175,127 Q104,125 96,136 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="163" y="80" width="24" height="46" rx="8" fill="#e2e8f0"/>
+  </g>
+
+  <g transform="translate(805, 84)">
+    <path d="M20,425 C20,300 90,260 165,260 C240,260 310,300 310,425 Z" fill="#0f172a"/>
+    <path d="M126,262 L165,375 L204,262 Z" fill="#f1f5f9"/>
+    <path d="M140,265 L165,345 L190,265" fill="none" stroke="#1d4ed8" stroke-width="4"/>
+    <rect x="151" y="342" width="28" height="36" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="142" y="212" width="46" height="58" rx="18" fill="url(#skinGrad2)"/>
+    <path d="M102,165 C100,115 230,115 228,165 L234,250 C210,258 196,248 196,230 L134,230 C134,248 120,258 96,250 Z" fill="#1e1b18"/>
+    <ellipse cx="165" cy="175" rx="52" ry="62" fill="url(#skinGrad2)"/>
+    <circle cx="146" cy="172" r="4" fill="#1e293b"/>
+    <circle cx="184" cy="172" r="4" fill="#1e293b"/>
+    <path d="M149,200 Q165,213 182,200" fill="none" stroke="#9a3412" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M104,142 C104,82 226,82 226,142 Z" fill="url(#helmetGrad)"/>
+    <path d="M93,140 Q165,154 237,140 Q229,129 165,131 Q101,129 93,140 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+    <rect x="155" y="88" width="20" height="42" rx="7" fill="#e2e8f0"/>
+    <rect x="42" y="340" width="128" height="92" rx="10" transform="rotate(-12 106 386)" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+    <rect x="52" y="349" width="108" height="74" rx="6" transform="rotate(-12 106 386)" fill="#e0f2fe"/>
+  </g>
+
+  <g transform="translate(0, 455)">
+    <polygon points="0,165 1440,165 1440,85 0,95" fill="#0f172a" opacity="0.88"/>
+    <polygon points="150,96 420,96 450,152 120,152" fill="#334155"/>
+    <polygon points="165,20 405,20 420,96 150,96" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+    <polygon points="175,28 395,28 408,90 162,90" fill="#0ea5e9" fill-opacity="0.22"/>
+    <polygon points="620,105 1110,92 1175,158 585,165" fill="url(#blueprintGrad)" opacity="0.92"/>
+    <g stroke="#0284c7" stroke-opacity="0.45" stroke-width="1.5" fill="none">
+      <rect x="680" y="114" width="170" height="32"/>
+      <line x1="875" y1="118" x2="1060" y2="114"/>
+      <line x1="875" y1="132" x2="1030" y2="128"/>
+      <circle cx="725" cy="130" r="10"/>
+    </g>
+  </g>
+</svg>
+

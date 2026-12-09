@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" role="img" aria-label="Instruktur wanita K3 memakai helm pengaman">
+  <defs>
+    <linearGradient id="bgCewek" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+  </defs>
+  <rect width="320" height="240" fill="url(#bgCewek)"/>
+  <circle cx="62" cy="62" r="54" fill="#bfdbfe" opacity="0.45"/>
+  <rect x="195" y="34" width="96" height="150" rx="10" fill="#93c5fd" opacity="0.28"/>
+
+  <g transform="translate(84, 30)">
+    <path d="M16,192 C16,128 48,108 82,108 C116,108 148,128 148,192 Z" fill="#0f172a"/>
+    <path d="M60,110 L82,162 L104,110 Z" fill="#ffffff"/>
+    <path d="M68,112 L82,148 L96,112" fill="none" stroke="#003b95" stroke-width="3"/>
+    <path d="M46,64 C44,34 120,34 118,64 L123,108 C108,112 100,106 100,96 L64,96 C64,106 56,112 41,108 Z" fill="#1e1b18"/>
+    <circle cx="82" cy="68" r="25" fill="#f0c7b1"/>
+    <circle cx="73" cy="66" r="2.2" fill="#0f172a"/>
+    <circle cx="91" cy="66" r="2.2" fill="#0f172a"/>
+    <path d="M74,79 Q82,85 90,79" fill="none" stroke="#9a3412" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M52,55 C52,25 112,25 112,55 Z" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="47" y="52" width="70" height="7" rx="3.5" fill="#f8fafc" stroke="#94a3b8"/>
+    <!-- Tablet / Clipboard -->
+    <rect x="18" y="132" width="56" height="44" rx="6" fill="#1e293b"/>
+    <rect x="23" y="137" width="46" height="34" rx="4" fill="#e0f2fe"/>
+    <line x1="29" y1="147" x2="62" y2="147" stroke="#003b95" stroke-width="2.5"/>
+    <line x1="29" y1="156" x2="54" y2="156" stroke="#64748b" stroke-width="2"/>
+  </g>
+</svg>
+
